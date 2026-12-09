@@ -24,6 +24,30 @@
           "value": "这样的三元组可以通过三个期望值联合认证纠缠，即使任意两个期望值仍与某个可分态相容。"
         }
       },
+      "review": {
+        "boundary_cases": "Distinctness refers to the indices within a pair. All three unordered pairs and all three positions of the full triple occur. Singular density matrices remain in scope.",
+        "correspondence": {
+          "conclusion": "For every distinct pair and every input state one separable state matches both expectations. For the full triple some input state has no separable state matching all three.",
+          "correspondence": "Kronecker product encodes the product observable, trace of a matrix product encodes expectation, and the pair finsets and univ impose simultaneous matching on exactly the selected indices.",
+          "definitions": "The paper defines separability by the convex hull of pure product states in §1, p. 1 and explains pairwise uselessness by separable realization of all expectation pairs in §2.4, p. 8.",
+          "hypotheses": "The frozen witness uses two qutrits and three local complex Hermitian factors on each subsystem. Both input and matching states are positive semidefinite with trace one.",
+          "reviewer": "site-review-UDCishYynyq5fCsgG9Pwn-wNStq4FmbWSOaZrMLgcyU",
+          "scope": "The paper leaves local dimensions unspecified. The frozen target explicitly seeks a two-qutrit witness, and existence of such a witness answers the paper’s existence question affirmatively.",
+          "source_statement": "Section 4, p. 12 asks for three product observables with every pair useless for entanglement detection and the full triple useful."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrix and convexity definitions. The later formal answer has a separate fixed TrureTuring citation, and the target statement stands on its own definitions.",
+        "domains": "Local operators are 3 × 3 complex matrices and bipartite density matrices are indexed by Fin 3 × Fin 3. The three observable indices are represented by Fin 3.",
+        "evidence": {
+          "audit_sha256": "4d5676606bfc2213f8f5eaf57634d91922597695ecfafd8938b4e2e13c53ec29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93458ee7c34967acad618d187090c92ed46d7e815c9560c8f50d88b92d236f3c"
+        },
+        "nonvacuity": "Unit product projectors inhabit the density and separability predicates. The selected pairs and the full triple are nonempty, with two and three indices respectively.",
+        "preparer": "site-publication-ebe4073263b768a83ee8d99b527bafbc36626878",
+        "reviewer": "site-review-UDCishYynyq5fCsgG9Pwn-wNStq4FmbWSOaZrMLgcyU",
+        "source_sha256": "2f4d9a0e1421fb35fe2c89518b6e5b94a92cd6d8b08360e616c13cc2e978cab8",
+        "target_digest": "a75675b7ec8e5a8e716d45c4eeabb05c2d31e53b439ba5733ddaa2cfa2875436"
+      },
       "source": {
         "authors": [
           "Mariami Gachechiladze",
@@ -36,7 +60,7 @@
         "revision": "ebe4073263b768a83ee8d99b527bafbc36626878",
         "sha256": "2f4d9a0e1421fb35fe2c89518b6e5b94a92cd6d8b08360e616c13cc2e978cab8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a75675b7ec8e5a8e716d45c4eeabb05c2d31e53b439ba5733ddaa2cfa2875436"
     }
   }
