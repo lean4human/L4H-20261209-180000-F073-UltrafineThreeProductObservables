@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean Fin 3 labels its entries 0, 1, 2. Relabeling by 1, 2, 3 preserves the pairs and the full set.",
+      "clause": "product_family",
+      "conclusion": "The existential binds three product observables on two qutrits and keeps the same family throughout both detection clauses.",
+      "definitions": "The Kronecker product of the two local factors at index k represents the observable M_k in the tensor-product basis.",
+      "dependencies": "Mathlib supplies complex matrices, the Kronecker product and the Hermitian predicate for this factorization.",
+      "hypotheses": "Each of the three complex matrices in each local family must satisfy the Hermitian condition.",
+      "nonvacuity": "Fin 3 has exactly three indices, and Hermitian factors exist on both qutrits, for example the identity matrices.",
+      "quantifiers": "There is one choice of the two indexed factor families before any tests of pairs or of the triple.",
+      "scope_and_credit": "The authors request a product-observable triple in §4. The frozen two-qutrit specialization gives a witness to their dimension-unspecified existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local factors may be singular or have repeated eigenvalues. The clause specifies dimensions and Hermiticity alone.",
+      "clause": "local_space_and_hermiticity",
+      "conclusion": "Each observable has the specified complex Hermitian local factors, so each tensor product is a Hermitian operator on two qutrits.",
+      "definitions": "Matrices indexed by Fin 3 in rows and columns act on one copy of complex three-space. Their tensor products act on the nine-dimensional bipartite space.",
+      "dependencies": "The matrix model of the finite tensor product uses the product basis Fin 3 × Fin 3 and the Mathlib Kronecker product.",
+      "hypotheses": "Both local Hermitian conditions are explicit. No spectral simplicity or positivity constraint on the factors enters this clause.",
+      "nonvacuity": "The identity matrix on complex three-space supplies an example of a factor with the required size and Hermiticity.",
+      "quantifiers": "For each index of Fin 3, the corresponding factor for each subsystem must be Hermitian.",
+      "scope_and_credit": "The paper treats Hermitian product observables. The chosen local sizes specify the scope of the frozen existence target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices and rank-one states satisfy this definition when positive semidefinite and normalized to trace one.",
+      "clause": "density",
+      "conclusion": "The predicate accepts exactly the positive semidefinite trace-one operators on the target bipartite space.",
+      "definitions": "A density matrix is a complex matrix satisfying PosSemidef and trace equal to one, as given by the two conjuncts.",
+      "dependencies": "The density predicate uses matrix positive semidefiniteness and trace supplied by the imported Mathlib environment.",
+      "hypotheses": "In the target, both local dimensions instantiate d as three, giving a common product index for rows and columns.",
+      "nonvacuity": "A projector onto a computational basis product vector is positive semidefinite and has trace one.",
+      "quantifiers": "The density predicate applies to every tested input ρ and to each candidate separable realization σ.",
+      "scope_and_credit": "The normalization is the standard density-operator convention for the states and expectations used in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single projectors belong to the convex hull, and mixtures with zero coefficients or repeated generators fit the same definition.",
+      "clause": "separability",
+      "conclusion": "Membership in the real convex hull is the frozen separability predicate. The matching predicate explicitly requires density as well.",
+      "definitions": "In the product basis v_{pq}=a_p b_q is the tensor-product vector. The outer product of v with its conjugate gives the pure product projector.",
+      "dependencies": "The predicate uses Mathlib real convex hull, vector dot product, conjugation and vector outer product on the product index.",
+      "hypotheses": "The equations star a dot a = 1 and star b dot b = 1 enforce the two unit norms in the complex inner product.",
+      "nonvacuity": "Choosing the first computational basis vector in each local space gives a unit product projector and therefore a separable density matrix.",
+      "quantifiers": "Each generator admits a pair of unit complex local vectors, and the convex hull allows finite real convex combinations of such generators.",
+      "scope_and_credit": "The convex hull of pure product states is the authors’ definition in §1, p. 1. The frozen target uses its two-qutrit specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping i and j gives the same finset, and equal indices are excluded. All three unordered pairs occur.",
+      "clause": "pair_matching",
+      "conclusion": "Each pair has the same attainable expectation vectors over all states as over separable states. A matching σ may depend on the pair and on ρ.",
+      "definitions": "IsUseless on {i, j} requires a density matrix σ in the separable set with matching traces for every index in that finset.",
+      "dependencies": "Trace of matrix products computes expectation. For Hermitian inputs and observables, conjugation and trace cyclicity make the expectation real.",
+      "hypotheses": "The implication i ≠ j restricts the condition to distinct indices. The assumption IsDensity ρ restricts the input to states.",
+      "nonvacuity": "The state domain includes product projectors, which can match themselves. Entangled inputs are also included in the universal condition.",
+      "quantifiers": "For all unequal i and j and all density matrices ρ, there exists one σ that simultaneously matches the two indexed expectations.",
+      "scope_and_credit": "The authors describe this pairwise criterion in §2.4, p. 8 and ask for it for every pair of the triple in §4, p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A separable ρ always matches itself. For the witnessing ρ, the first conjunct still supplies a separable realization for each pair.",
+      "clause": "triple_separation",
+      "conclusion": "There exists an attainable joint expectation vector outside the separable expectation set, so these three expectations certify entanglement.",
+      "definitions": "On Fin 3, univ selects the three observables from the shared factor families. Trace matching uses the same predicate as for pairs.",
+      "dependencies": "The quantifier interpretation uses classical negation of IsUseless. The statement reuses the density, convex hull and trace definitions anchored above.",
+      "hypotheses": "The counterexample input must be a density matrix. A candidate match must have both density and separability and match all three traces at once.",
+      "nonvacuity": "The full index set contains all three entries, and the candidate separable set contains every unit product projector.",
+      "quantifiers": "Negating the universal matching predicate yields a density matrix ρ for which every candidate separable density matrix fails at some index.",
+      "scope_and_credit": "The positive claim supplies the triple requested by Gachechiladze, Wyderka and Gühne. The formal witness is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93458ee7c34967acad618d187090c92ed46d7e815c9560c8f50d88b92d236f3c",
+  "repository": "lean4human/L4H-20261209-180000-F073-UltrafineThreeProductObservables",
+  "reviewer_operation": "site-review-UDCishYynyq5fCsgG9Pwn-wNStq4FmbWSOaZrMLgcyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the existential product family, local dimension and Hermiticity, density, separability, simultaneous pair matching, and the negation of simultaneous matching for the full triple. Section 1 and §2.4 give the state and expectation interpretation used in §4. The frozen two-qutrit witness is sufficient for the positive direction of the original dimension-unspecified question.",
+  "source_digest": "2f4d9a0e1421fb35fe2c89518b6e5b94a92cd6d8b08360e616c13cc2e978cab8",
+  "target_id": "proposition"
+}
