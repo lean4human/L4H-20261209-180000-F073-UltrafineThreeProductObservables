@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180000-F073-UltrafineThreeProductObservables",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist three product observables $M_i=A_i\\otimes B_i$ on two qutrits, with $i\\in\\{1,2,3\\}$, satisfying both of the following?\n\n1. For every distinct pair of indices $i,j$ and every density matrix $\\rho$, there is a separable density matrix $\\sigma$ with $\\operatorname{Tr}(\\sigma M_k)=\\operatorname{Tr}(\\rho M_k)$ for both $k=i$ and $k=j$. The same $\\sigma$ matches both expectations and may depend on $(i,j)$ and $\\rho$.\n2. There is a density matrix $\\rho$ such that no separable density matrix $\\sigma$ satisfies $\\operatorname{Tr}(\\sigma M_k)=\\operatorname{Tr}(\\rho M_k)$ for all $k\\in\\{1,2,3\\}$.",
+          "title": "Three product observables on two qutrits that detect entanglement only as a triple",
+          "value": "The triple would allow entanglement to be certified from three expectation values even though every pair of values is compatible with a separable state."
+        },
+        "zh": {
+          "statement": "在两个三能级量子系统上，是否存在三个乘积可观测量 $M_i=A_i\\otimes B_i$（$i\\in\\{1,2,3\\}$），同时满足以下条件？\n\n1. 对任意不同的指标 $i,j$ 和任意密度矩阵 $\\rho$，都存在一个可分密度矩阵 $\\sigma$，使得对 $k=i$ 和 $k=j$ 均有 $\\operatorname{Tr}(\\sigma M_k)=\\operatorname{Tr}(\\rho M_k)$。同一个 $\\sigma$ 要匹配这两个期望值，并可依赖于 $(i,j)$ 和 $\\rho$。\n2. 存在一个密度矩阵 $\\rho$，使得找不到可分密度矩阵 $\\sigma$ 对所有 $k\\in\\{1,2,3\\}$ 同时满足 $\\operatorname{Tr}(\\sigma M_k)=\\operatorname{Tr}(\\rho M_k)$。",
+          "title": "两个三能级系统上的三个乘积可观测量能否仅在合用时检测纠缠？",
+          "value": "这样的三元组可以通过三个期望值联合认证纠缠，即使任意两个期望值仍与某个可分态相容。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mariami Gachechiladze",
+          "Nikolai Wyderka",
+          "Otfried Gühne"
+        ],
+        "locator": "arXiv:1805.06404v2, §4 (Summary), p. 12, the sentence beginning “For instance, it would be interesting to identify three product observables”.",
+        "path": "README.md",
+        "prior_credit": "Gachechiladze, Wyderka, and Gühne pose the triple-existence question. Their Proposition 1 gives a criterion for pairs on two qubits. Proposition 2 gives a criterion on a qubit–qutrit system when the lowest and highest eigenvalues of the first observable are both nondegenerate.",
+        "revision": "ebe4073263b768a83ee8d99b527bafbc36626878",
+        "sha256": "2f4d9a0e1421fb35fe2c89518b6e5b94a92cd6d8b08360e616c13cc2e978cab8"
+      },
+      "state": "preparing",
+      "target_digest": "a75675b7ec8e5a8e716d45c4eeabb05c2d31e53b439ba5733ddaa2cfa2875436"
+    }
+  }
 }
